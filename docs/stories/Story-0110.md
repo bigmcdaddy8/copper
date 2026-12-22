@@ -71,7 +71,7 @@ def quant_rating_quality(quant_rating: float, side: str) -> float:
     """Map SeekingAlpha Quant Rating (1.0–5.0) to quality.
 
     BULL: quality = quant_rating (use directly).
-    BEAR: quality = 6.0 - quant_rating (inverted).
+    BEAR: quality = 5.0 - quant_rating (inverted).
     """
 
 def grade_quality(grade: str) -> float:
@@ -135,7 +135,7 @@ Percentage = count of active tickers in the same sector / total active tickers.
 ### Quant Rating
 
 - BULL: quality = `quant_rating` (already on 1.0–5.0 scale)
-- BEAR: quality = `6.0 - quant_rating`
+- BEAR: quality = `5.0 - quant_rating`
 
 ### Grade mapping (Growth & Momentum — bullish)
 
@@ -209,7 +209,7 @@ active trades → no concentration → maximum diversity score).
 3. `sector_diversity_quality` returns `5.0` for empty active list.
 4. `sector_diversity_quality` returns correct quality for each concentration band.
 5. `quant_rating_quality` returns `quant_rating` directly for BULL.
-6. `quant_rating_quality` returns `6.0 - quant_rating` for BEAR.
+6. `quant_rating_quality` returns `5.0 - quant_rating` for BEAR.
 7. `grade_quality` maps all 13 grades correctly.
 8. `growth_quality` returns `5.0 - bullish` for BEAR.
 9. `momentum_quality` returns `5.0 - bullish` for BEAR.
@@ -244,7 +244,7 @@ active trades → no concentration → maximum diversity score).
 
 **`quant_rating_quality`:**
 - `test_quant_bull`: rating=4.2 → `4.2`
-- `test_quant_bear`: rating=4.2 → `6.0 - 4.2 = 1.8`
+- `test_quant_bear`: rating=4.2 → `5.0 - 4.2 = 0.8`
 - `test_quant_bull_min_max`: 1.0 → `1.0`; 5.0 → `5.0`
 
 **`grade_quality` / `growth_quality` / `momentum_quality`:**

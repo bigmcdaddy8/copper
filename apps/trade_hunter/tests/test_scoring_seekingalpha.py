@@ -23,7 +23,7 @@ def test_quant_bull_direct():
 
 
 def test_quant_bear_inverted():
-    assert quant_rating_quality(4.2, "BEAR") == pytest.approx(1.8)
+    assert quant_rating_quality(4.2, "BEAR") == pytest.approx(0.8)
 
 
 def test_quant_bull_min():
@@ -36,12 +36,12 @@ def test_quant_bull_max():
 
 def test_quant_bear_min_rating():
     # lowest rating → highest bear quality
-    assert quant_rating_quality(1.0, "BEAR") == pytest.approx(5.0)
+    assert quant_rating_quality(1.0, "BEAR") == pytest.approx(4.0)
 
 
 def test_quant_bear_max_rating():
     # highest rating → lowest bear quality
-    assert quant_rating_quality(5.0, "BEAR") == pytest.approx(1.0)
+    assert quant_rating_quality(5.0, "BEAR") == pytest.approx(0.0)
 
 
 # ---------------------------------------------------------------------------

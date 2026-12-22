@@ -395,9 +395,9 @@ Rules:
 Source: SeekingAlpha `Quant Rating`
 
 - BULL-ish quality: use the value directly.
-- BEAR-ish quality: use `6.0 - quant_rating`.
+- BEAR-ish quality: use `5.0 - quant_rating`.
 
-This preserves a `1.0` to `5.0` scale while flipping directionality.
+This gives BEAR-ish a `0.0` to `4.0` range (BULL-ish is `1.0` to `5.0`).
 
 ### Sector Diversity Quality
 This metric evaluates how concentrated the current active trades are within the candidate's exact standardized sector.
@@ -578,7 +578,7 @@ The run log should include at minimum:
 This revision resolves several issues from the original draft:
 
 - Defines the Trade Score formula explicitly.
-- Corrects BEAR-ish Quant Rating inversion to `6.0 - rating`.
+- Corrects BEAR-ish Quant Rating inversion to `5.0 - rating`.
 - Fixes the sector bucket mapping orientation and content.
 - Defines deterministic expiration and strike-selection rules.
 - Clarifies failure-vs-warning behavior.

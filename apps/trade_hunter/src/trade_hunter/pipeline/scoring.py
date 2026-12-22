@@ -172,10 +172,10 @@ def quant_rating_quality(quant_rating: float, side: str) -> float:
     """Map SeekingAlpha Quant Rating (1.0–5.0) to quality.
 
     BULL: quality = quant_rating (use directly).
-    BEAR: quality = 6.0 - quant_rating (inverted).
+    BEAR: quality = 5.0 - quant_rating (inverted).
     """
     if side == "BEAR":
-        return 6.0 - quant_rating
+        return 5.0 - quant_rating
     return quant_rating
 
 
